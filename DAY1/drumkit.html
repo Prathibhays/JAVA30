@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    body{
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        background-image: url("drums.jpg ");
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-position: center;
+    }
+    .keys{
+        margin-bottom: 30px;
+    }
+    .key{
+    width : 140px;
+    height : 140px;
+    font-size: 20px;
+    margin : 10px;
+    padding : 10px;
+    border: 2px solid black;
+    transition: 0.1s;
+}
+
+.pressed{
+    transform: scale(0.9);
+    box-shadow: 0 0 20px yellow;
+    background-color: goldenrod;
+}
+</style>
+<body>
+ <h1   style = "color: goldenrod;"  text_align =center;  >DRUM KIT</h1>
+  <div class ="keys">
+  <button  onclick= "music('A')" class ="key">
+    <h1>A</h1>
+    <p>CLAP</p>
+  </button>
+  <button  onclick= "music('S')" class ="key">
+    <h1>S</h1>
+    <p>HIHAT</p>
+  </button>
+  <button  onclick= "music('D')" class ="key">
+    <h1>D</h1>
+    <p>KICK</p>
+</button>
+  <button  onclick= "music('F')" class ="key">
+    <h1>F</h1>
+    <p>OPENHAT</p>
+  </button>
+  <button  onclick= "music('G')" class ="key">
+    <h1>G</h1>
+    <p>BOOM</p>
+ </button>
+  <button  onclick= "music('H')" class ="key">
+    <h1>H</h1>
+    <p>RIDE</p>
+ </button>
+  <button  onclick= "music('J')" class ="key">
+    <h1>J</h1>
+    <p>SNARE</p>
+  </button>
+  <button  onclick= "music('K')" class ="key">
+    <h1>K</h1>
+    <p>TOM</p>
+  </button>
+  </div>
+  
+  
+    <script>
+
+function music(d)
+{
+    var audio = new Audio(d + ".mpeg");
+    setTimeout(function() {
+        audio.play();
+    }, 100);
+
+    animation(d);
+   }
+
+document.addEventListener("keydown", function(event)
+{
+    music(event.key.toUpperCase());
+    });
+
+function animation(key)
+{
+    var activeButton = document.querySelector("button[onclick=\"music('" + key + "')\"]");
+
+    if(activeButton)
+    {
+        activeButton.classList.add("pressed");
+
+        setTimeout(function(){
+            activeButton.classList.remove("pressed");
+        },100);
+    }
+}
+
+</script>
+   
+</body>
+</html>
